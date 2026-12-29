@@ -29,7 +29,7 @@ export interface Settings {
   preferredProvider: ProviderId;
   /** API key for the official Cloud Translation provider. */
   googleApiKey: string;
-  perSite: Record<"discord" | "x", boolean>;
+  perSite: Record<"discord" | "x" | "reddit", boolean>;
   kinds: ContentKinds;
   /** Show an original/translation toggle under translated text. */
   showToggle: boolean;
@@ -57,7 +57,7 @@ export const DEFAULT_SETTINGS: Settings = {
   skipLanguages: ["ko"],
   preferredProvider: "chrome-ai",
   googleApiKey: "",
-  perSite: { discord: true, x: true },
+  perSite: { discord: true, x: true, reddit: true },
   // Names default off: a translated display name makes an account harder to
   // recognise and to search for, so opting in is the safer default.
   kinds: {

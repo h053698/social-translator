@@ -2,7 +2,7 @@
   "manifest_version": 3,
   "name": "Social Translator",
   "version": "0.1.0",
-  "description": "Inline translation for Discord and X, using Chrome's on-device translator.",
+  "description": "Inline translation for Discord, X, and Reddit, using Chrome's on-device translator.",
   "minimum_chrome_version": "138",
   "permissions": [
     "storage",
@@ -24,7 +24,9 @@
     {
       "matches": [
         "https://discord.com/channels/*",
-        "https://x.com/*"
+        "https://x.com/*",
+        "https://www.reddit.com/*",
+        "https://reddit.com/*"
       ],
       "js": [
         "content.js"

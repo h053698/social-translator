@@ -331,6 +331,8 @@ export function createReplacement(
     // message's buttons mount their own, producing 47 toggles on one message.
     const anchor = options.toggleAnchor ?? body;
     if (anchor.parentElement && anchor !== mountPoint) {
+      // Reddit's post component only renders children assigned to a named slot.
+      if (anchor.slot && anchor.parentElement === group) button.slot = anchor.slot;
       anchor.insertAdjacentElement("beforebegin", button);
     } else {
       mountPoint.prepend(button);

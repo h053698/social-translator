@@ -33,7 +33,7 @@ export interface Target {
 }
 
 export interface PlatformAdapter {
-  readonly id: "discord" | "x";
+  readonly id: "discord" | "x" | "reddit";
   matches(url: URL): boolean;
   /**
    * The element to observe for new content. Narrower than document.body when
