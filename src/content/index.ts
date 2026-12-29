@@ -7,6 +7,7 @@ import {
   type Replacement,
 } from "./inplace";
 import { discordAdapter } from "./platforms/discord";
+import { redditAdapter } from "./platforms/reddit";
 import { dismissNativeTranslation, readLangHint, xAdapter } from "./platforms/x";
 import type { PlatformAdapter, Target, TargetKind } from "./platforms/types";
 import { translateBatchViaWorker } from "../lib/messages";
@@ -21,13 +22,13 @@ import { loadSettings, onSettingsChanged, type Settings } from "../lib/settings"
  * worker, and the HTTP fallback is unreachable from here because of CORS. Both
  * providers therefore live in the worker.
  *
- * Both platforms virtualize their lists — elements are destroyed and recreated
+ * Platforms virtualize their lists — elements are destroyed and recreated
  * while scrolling — so state is keyed by container element in a `WeakMap`, and a
  * periodic sweep catches in-place mutations the observer misses and re-applies
  * translations that a React re-render reverted.
  */
 
-const ADAPTERS: PlatformAdapter[] = [discordAdapter, xAdapter];
+const ADAPTERS: PlatformAdapter[] = [discordAdapter, xAdapter, redditAdapter];
 const SWEEP_INTERVAL_MS = 3000;
 /** Coalesces the observer's mutation bursts into one scan. */
 const SCAN_DEBOUNCE_MS = 250;

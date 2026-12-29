@@ -50,6 +50,7 @@ const sourceAuto = el<HTMLInputElement>("source-auto");
 const sourceList = el<HTMLDivElement>("source-list");
 const siteDiscord = el<HTMLInputElement>("site-discord");
 const siteX = el<HTMLInputElement>("site-x");
+const siteReddit = el<HTMLInputElement>("site-reddit");
 const download = el<HTMLButtonElement>("download");
 const clearCacheButton = el<HTMLButtonElement>("clear-cache");
 const pruneCacheButton = el<HTMLButtonElement>("prune-cache");
@@ -78,6 +79,7 @@ showToggle.checked = settings.showToggle;
 overrideNative.checked = settings.overrideNative;
 siteDiscord.checked = settings.perSite.discord;
 siteX.checked = settings.perSite.x;
+siteReddit.checked = settings.perSite.reddit;
 sourceAuto.checked = settings.sourceLanguages.length === 0;
 buildSourceRows();
 syncSourceUi();
@@ -197,12 +199,14 @@ function syncProviderUi(): void {
   apiKeyRow.hidden = provider.value !== "google-official";
   download.hidden = provider.value !== "chrome-ai";
 }
-siteDiscord.addEventListener("change", () =>
-  void persist({ perSite: { discord: siteDiscord.checked, x: siteX.checked } }),
-);
-siteX.addEventListener("change", () =>
-  void persist({ perSite: { discord: siteDiscord.checked, x: siteX.checked } }),
-);
+
+for (const site of [siteDiscord, siteX, siteReddit]) {
+  site.addEventListener("change", () =>
+    void persist({
+      perSite: { discord: siteDiscord.checked, x: siteX.checked, reddit: siteReddit.checked },
+    }),
+  );
+}
 
 download.addEventListener("click", () => {
   download.disabled = true;
@@ -285,7 +289,9 @@ async function withCacheButtons(work: () => Promise<void>): Promise<void> {
 }
 
 async function reloadTranslatedTabs(): Promise<number> {
-  const tabs = await chrome.tabs.query({ url: ["https://x.com/*", "https://discord.com/*"] });
+  const tabs = await chrome.tabs.query({
+    url: ["https://x.com/*", "https://discord.com/*", "https://www.reddit.com/*", "https://reddit.com/*"],
+  });
   await Promise.all(tabs.map((tab) => (tab.id === undefined ? undefined : chrome.tabs.reload(tab.id))));
   return tabs.length;
 }

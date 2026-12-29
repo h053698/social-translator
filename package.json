@@ -3,7 +3,7 @@
   "version": "0.1.0",
   "private": true,
   "type": "module",
-  "description": "Inline translation for Discord and X, powered by Chrome's on-device Translator API.",
+  "description": "Inline translation for Discord, X, and Reddit, powered by Chrome's on-device Translator API.",
   "scripts": {
     "build": "bun run scripts/build.ts",
     "dev": "bun run scripts/build.ts --watch",

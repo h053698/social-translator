@@ -1,12 +1,12 @@
 # Social Translator
 
-A Chrome extension that translates text inline on Discord and X (Twitter). It uses Chrome's built-in on-device Translator API when available, with optional Google Translate fallbacks.
+A Chrome extension that translates text inline on Discord, X (Twitter), and Reddit. It uses Chrome's built-in on-device Translator API when available, with optional Google Translate fallbacks.
 
 ## Requirements
 
 - Chrome 138 or newer
 - Bun 1.x
-- A Discord or X page matching the supported URLs
+- A Discord, X, or Reddit page matching the supported URLs
 
 ## Build
 
@@ -39,7 +39,7 @@ bun run zip
 3. Enable **Developer mode**.
 4. Click **Load unpacked**.
 5. Select this project's `dist/` directory.
-6. Open Discord or X and refresh the page.
+6. Open Discord, X, or Reddit and refresh the page.
 7. Click the **Social Translator** toolbar icon to configure the target language, provider, sites, and content categories.
 
 After changing source files, run `bun run build` again and click the reload button for the extension in `chrome://extensions`. Existing tabs may also need to be refreshed.
@@ -66,3 +66,4 @@ Reload the unpacked extension in `chrome://extensions` after each rebuild.
 
 - `https://discord.com/channels/*`
 - `https://x.com/*`
+- `https://www.reddit.com/*` and `https://reddit.com/*` (post titles, text bodies, and comments on modern Reddit)
